@@ -1,11 +1,9 @@
 import { useState } from "react";
 import { Spinner } from "@lib/components/Spinner";
-import { CharacterFilterType } from "@lib/constants/filters";
+import { ActiveFilter } from "@lib/constants/filters";
 import { CharacterCard } from "./CharacterCard";
 import { CharacterFilters } from "./CharacterFilters";
 import { useCharacters } from "../-hooks/useCharacters";
-
-type ActiveFilter = CharacterFilterType | "all";
 
 export const CharactersGrid = () => {
   const [activeFilter, setActiveFilter] = useState<ActiveFilter>("all");
