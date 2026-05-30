@@ -1,7 +1,5 @@
 import { Button } from "@lib/components/Button";
-import { characterFilters, CharacterFilterType } from "@lib/constants/filters";
-
-type ActiveFilter = CharacterFilterType | "all";
+import { characterFilters, ActiveFilter } from "@lib/constants/filters";
 
 type CharacterFiltersProps = {
   activeFilter: ActiveFilter;

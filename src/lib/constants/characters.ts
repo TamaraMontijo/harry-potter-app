@@ -1,10 +1,12 @@
+import { HouseType } from "./houses";
+
 export type Character = {
   id: string;
   name?: string;
   alternate_names?: string[];
   species?: string;
   gender?: string;
-  house?: string;
+  house?: HouseType;
   dateOfBirth?: string;
   yearOfBirth?: number;
   wizard?: boolean;

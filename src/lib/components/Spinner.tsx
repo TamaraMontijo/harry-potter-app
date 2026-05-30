@@ -1,6 +1,8 @@
 export const Spinner = ({ show, wait }: { show?: boolean; wait?: `delay-${number}` }) => {
   return (
     <div
+      role="status"
+      aria-label="Loading"
       className={`inline-block animate-spin px-3 transition ${
         (show ?? true)
           ? `opacity-100 duration-500 ${wait ?? "delay-300"}`

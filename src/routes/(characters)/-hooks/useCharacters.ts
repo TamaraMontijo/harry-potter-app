@@ -2,13 +2,11 @@ import { useQuery } from "@tanstack/react-query";
 import { fetchCharacters } from "@lib/api/characters";
 import { useAppStore } from "@lib/hooks/useAppStore";
 import { Character } from "@lib/constants/characters";
-import { CharacterFilterType } from "@lib/constants/filters";
-
-type ActiveFilter = CharacterFilterType | "all";
+import { ActiveFilter } from "@lib/constants/filters";
 
 export const useCharacters = (filter: ActiveFilter = "all") => {
   const { preferredHouse, favoriteIds } = useAppStore();
-  const { data, ...rest } = useQuery<Character[]>({
+  const { data, isLoading, isError, error } = useQuery<Character[]>({
     queryKey: ["characters", preferredHouse],
     queryFn: () => fetchCharacters(preferredHouse),
     staleTime: Infinity,
@@ -23,8 +21,5 @@ export const useCharacters = (filter: ActiveFilter = "all") => {
     return true;
   });
 
-  return {
-    characters,
-    ...rest,
-  };
+  return { characters, isLoading, isError, error };
 };
